@@ -76,8 +76,10 @@ for y in range(-4,36,2):
   for radius,w,mat in [(3,1.996,'stone' if y%6 else 'silver'),(2.92,.093,'chalk')]:
    box('Vault',(-1.42-radius*cos(a),y,.35+radius*sin(a)),(.09,w,.30),mat).rotation_euler.y=a
 box('Tunnel',(-2,35,1.47),(6,.2,4),'ink')
-box('End',(2,35,1.47),(2,.2,4))
-for x in [-3,-1,.4]:box('Beacon',(x,34.86,2),(.14,.1,.18),'lamp')
+box('End',(1.6,34.75,1.47),(3,.24,4))
+for z in [.3,1.08,1.86,2.64]:box('End trim',(1.6,34.61,z),(3,.04,.045),'silver')
+box('End pier',(.18,34.55,1.56),(.16,.24,3.3),'silver')
+for x in [-3,-1,-.46]:box('Beacon',(x,34.86,2),(.14,.1,.18),'lamp')
 for y in [7,15,23,31]:
  box('Exit',(1.37,y,2.83),(1.3,.12,.36),'ink')
  box('Arrow',(1.37,y-.07,2.83),(.57,.01,.05),'lamp')
@@ -88,7 +90,7 @@ for y in [7,15,23,31]:
   box('Support',(2,y+k,.22),(.4,.09,.44),'ink')
   box('Arm',(2,y+k,.71),(.56,.07,.06),'ink')
   box('Post',(1.78,y+k,.57),(.06,.07,.26),'ink')
-for x in (-1.16,1.58):box('Return strip',(x,-4,2.29),(.09,5,.055),'lamp')
+for x in (-1.16,):box('Return strip',(x,-4,2.29),(.09,5,.055),'lamp')
 group('Light')
 for y in range(-2,36,5):
  l=b.data.lights.new('Panel','AREA');l.energy=86;l.size=3.2
@@ -140,7 +142,7 @@ for t in range(616):
   for j,k in [(3,-1),(9,1)]:
    p[j]=p[1]+X*k*.19
    p[j+1]=p[j]+V((k*.096,-.068,-.276));p[j+2]=p[j+1]+V((k*.072,.05,-.32))
- draw('R',p,interp((0,0),(54,0),(152,-.44),(220,.24),(275,.32),(368,.28),(445,.36),(479,.29)))
+ draw('R',p,interp((0,0),(54,0),(152,-.56),(220,.28),(275,.32),(368,.28),(445,.36),(479,.29)))
  run=t>=480
  dt=max(0,t-480) if run else max(0,min(96,t-55))+max(0,min(91,t-276))
  period=16 if run else 26
@@ -163,32 +165,32 @@ for t in range(616):
    E=A+V((k*.056,.088*w,-.30))
    H=E+V((k*.025,.085*w-.049,-.302))
    if k==-1 and i==1:
-    lift=interp((55,0),(80,0),(98,.65),(115,1),(125,1),(151,.84))
+    lift=interp((55,0),(86,0),(98,.65),(115,1),(125,1),(151,.84))
     H=H.lerp(sh+V((-.035,-.235,.146)),lift)
-    E=bend(A,H,V((-.24,-.1,-1)),.317)
+    E=bend(A,H,V((-.13,.075,-1)),.317)
   hip=h+X*k*.1
   stance=.32 if run else .5
   f=(d-stance)/(1-stance)
   off=speed*period*(d-stance/2-(0 if f<0 else f*f*(3-2*f)))
-  ankle=V((hip.x,by+off,.078+(0 if f<0 else (.41 if run else .094)*sin(pi*f)**2)))
+  ankle=V((.46+.1*k,by+off,.078+(0 if f<0 else (.41 if run else .094)*sin(pi*f)**2)))
   q.extend([A,E,H,hip,bend(hip,ankle,-Y,.442),ankle])
  draw('B',q,.1)
  if i==0:
   eye=V((-.64+.21*u,-2.04,interp((0,.29),(16,.38),(29,.59),(47,1.12),(54,1.16))))
-  aim=V((-.015,0,interp((0,.32),(11,.38),(20,.45),(28,.79),(35,.99),(47,1.19),(54,1.21))))
+  aim=V((-.04,0,interp((0,.32),(11,.38),(20,.45),(28,.79),(35,.99),(47,1.21),(54,1.23))))
   lens,shift=31+7*u,0
  elif i==1:
-  eye=V((1.19,by-3.18+.38*u,1.49));aim=V((.46,by,1.385+.055*u));lens,shift=52,-.22
+  eye=V((1.06,by-3.18+.38*u,1.49));aim=V((.46,by,1.385+.055*u));lens,shift=52,-.222+.013*wave
  elif i in [2,4]:
   close=i==4
-  dist=.79+.45*u if close else 1.36-.46*u
+  dist=.79+.72*u if close else 1.36-.46*u
   eye=V((.22,p[2].y+dist,1.46 if close else 1.32))
-  aim=p[2]-Z*(.065 if close else .121-.056*u)
+  aim=p[2]-Z*((.065-.026*u) if close else .121-.056*u)
   lens,shift=(62,.031*(1-u)) if close else (53,-.032)
  elif i==3:
-  eye=V((1.14+.42*u,by-2.16+.47*u,1.55));aim=V((.46,by,1.44+.073*u));lens,shift=55,-.21
+  eye=V((1.59,by-1.77,1.55));aim=V((.46,by,1.46+.049*u));lens,shift=55,-.226
  else:
-  eye=V((.22,by-5.98+2.3*u,1.26));aim=V((.46,by,.997+.145*u));lens,shift=46,-.09-.06*u
+  eye=V((.22,by-5.52+1.93*u,1.26));aim=V((.46,by,.965+.17*u));lens,shift=46,-.09-.06*u
  pose(cam,eye,(aim-eye).to_track_quat('-Z','Y'))
  for name,val in [('lens',lens),('shift_x',shift)]:
   setattr(cam.data,name,val);cam.data.keyframe_insert(name,frame=t+1)
@@ -199,3 +201,5 @@ if 'test' in sys.argv:
  for t in [276,310,367,368,445,479,480,540,615,0,16,25,54,55,98,115,151,152,220,275]:
   s.frame_set(t+1);r.filepath=str(root/('%03d.png'%t))
   b.ops.render.render(write_still=True)
+
+
