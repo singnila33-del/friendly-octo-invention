@@ -1,0 +1,6 @@
+﻿白膜训练 4.1 · 地铁站 V1
+解压到新目录，双击启动与检查.cmd。需要 PowerShell 7、Blender 5.3、FFmpeg、已有 CPU Python 环境及原始上下对照、4.0 split.mp4。包内含模型与脚本，不含原视频、Python 环境和 Blender。可在技能目录用 ./start.ps1 -CheckOnly -Python 路径 -Source 原片路径 -Baseline 基线路径 -Blender 程序路径 指定位置。正式运行把 -CheckOnly 改为 -Run。
+每镜两次人工确认。先看输出目录 trial-帧号.png，再看 QC镜号.jpg 和 frames 内相邻帧。只在核对无误后输入 OK。当前程序检查参照偏差，不能判断所有语义或自动修复姿态。
+中止后保留输出目录。返修可在副本中编辑 Metro.blend，使用 checkpoint.py 原片 镜号 plan 获取试渲帧号，Blender 试渲到 frames/v1_，执行 checkpoint.py 原片 镜号 verify。复核后仅用 ./shots.ps1 Python路径 Blender路径 原片路径 镜号 镜号 补渲，按 run.ps1 继续后续镜头及合成检查。重跑启动程序将新建独立输出。
+
+重要。此版是带返修拦截的技能，当前 V1 并未验收。仅作版本对比的原始参照不可直接放行。01 和 06 镜已知不合格，输入 OK 也不能跳过。先在副本修正动作，独立试渲并实际对照真人及前后帧，保留旧图。确认合格后在副本替换对应 open 或 probe 图片，并在 scripts/pending.json 对应项填写 reviewer（复核人）、reason（修正与证据）、approved（新图像素摘要，在 scripts 下运行 python -c "import pending; print(pending.fingerprint('probe25.png'))" 获取，按实际帧换文件名）。保留 blocked 原值，执行 python pending.py 1 或 6 验证，再重新核对整镜。勿以改动像素代替修正动作。
