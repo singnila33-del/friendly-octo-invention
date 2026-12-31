@@ -46,3 +46,14 @@ print('02 head X',min(xs),max(xs),'hand-head centres',distances)
 print('03 forward elevation degrees',pitches[0],pitches[-1], 'reversals',sum(a>b+.001 for a,b in zip(pitches,pitches[1:])))
 print('04/06 planted foot steps',len(slips),'max m',max(slips))
 print('05 top, width',frames)
+fixed=[]; angles=[]
+for t in range(616):
+ s.frame_set(t+1)
+ if t<=54:fixed.append([loc(n) for n in ['headB','B5','B8','B11','B14']])
+ if t==150:
+  x,y=[world_to_camera_view(s,s.camera,loc(n)) for n in ['B4','B5']]
+  print('forearm angle',math.degrees(math.atan2(abs(x.y-y.y)*360,abs(x.x-y.x)*640)))
+ if t in [500,550]:
+  d=loc('B8')-loc('B14')
+  print(t,'ankle difference',d)
+print('stationary',max((a-b).length for row in fixed for a,b in zip(row,fixed[0])))

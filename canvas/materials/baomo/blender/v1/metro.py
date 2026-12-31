@@ -66,7 +66,7 @@ for c in 'RB':
   for i in range(2):
    w=(.112 if leg else .091)-.012*i
    actors[c][j+i]=box(c+str(j+i),(0,)*3,(w,w,.445 if leg else [.32,.324][i]),c,.004)
-  actors[c][j+2]=box(c+str(j+2),(0,)*3,(.15,.255,.12) if leg else (.084,.093,.145),c,.004)
+  actors[c][j+2]=box(c+str(j+2),(0,)*3,(.15,.255,.12) if leg else (.094,.091,.15),c,.004)
 group('Platform')
 box('Deck',(1,15,-.13),(4,44,.26))
 box('Edge',(-.795,15,.001),(.38,44,.002),'chalk')
@@ -156,8 +156,8 @@ for t in range(616):
   w=max(0,1-t/16)
   p[2].z-=.062*w
   p[3].z-=.075*w;p[9].z+=.043*w
-  p[5]=p[5].lerp(V((-.746,-.025,.071)),w)
-  p[4]=bend(p[3],p[5],V((.24,-1,-.29)),.311)
+  p[5]=p[5].lerp(V((-.748,-.038,.075)),w)
+  p[4]=bend(p[3],p[5],V((.37,-1,-.055)),.311)
   p[7].z+=.126*w;p[13]=p[13].lerp(V((.332,-.154,.479)),w);p[14]=p[14].lerp(V((.521,-.12,.078)),w)
  if t>=48:
   a=interp((48,.18),(54,.26),(152,.51),(275,.38),(368,.18),(479,.09))
@@ -166,13 +166,13 @@ for t in range(616):
   for j,k in [(3,-1),(9,1)]:
    p[j]=p[1]+X*k*.21
    p[j+1]=p[j]+V((k*.096,-.068,-.276));p[j+2]=p[j+1]+V((k*.072,.05,-.32))
- draw('R',p,interp((0,0),(54,0),(152,-.10),(220,.34),(275,.32),(368,.28),(445,.36),(479,.29)))
+ draw('R',p,interp((0,0),(54,0),(152,-.035),(200,.118),(220,.185),(250,.268),(275,.285),(368,.31),(450,.606),(479,.56)))
  run=t>=480
  dt=max(0,t-480) if run else max(0,min(96,t-55))+max(0,min(91,t-276))
- period=16 if run else 26
+ period=200/13 if run else 26
  speed=.12 if run else .041
- by=30-187*.041-dt*speed if run else 30-dt*speed
- phase=(dt/period+(.96 if run else 0))%1
+ by=11.4 if i==0 else 30-187*.041-dt*speed if run else 30-dt*speed
+ phase=(dt/period+(.86 if run else 0))%1
  wave=sin(2*pi*phase)
  h=V((.46+.026*wave,by,.884+(.052 if run else .013)*wave**2))
  sh=h+V((0,-.188 if run else -.045,.474 if run else .492))
@@ -181,40 +181,47 @@ for t in range(616):
   d=(phase+(.5 if k==1 else 0))%1
   v=sin(2*pi*d);w=cos(2*pi*d)
   A=sh+X*k*.227+Y*w*.049
-  if run:
+  if i==0:
+   A=sh+X*k*.225
+   E=A+V((k*.044,0,-.309));H=E+V((0,-.035,-.31))
+  elif run:
    a=.18+1.02*w
-   E=A+.31*V((k*.19,sin(a),-cos(a)))
+   E=A+.31*V((k*.235,sin(a),-cos(a)))
    H=E+.313*V((-k*.27,-cos(a),-sin(a)))
   else:
    E=A+V((k*.056,.088*w,-.30))
    H=E+V((k*.025,.085*w-.049,-.302))
    if k==-1 and i==1:
-    lift=interp((55,0),(86,0),(98,.81),(115,1),(125,1),(151,.84))
+    lift=interp((55,0),(82,0),(98,.815),(115,1),(125,1),(150,.862),(151,.86))
+    settle=interp((55,0),(125,0),(150,1),(151,1))
     H=H.lerp(sh+V((.024,-.234,.067)),lift)
-    E=bend(A,H,V((-.43,.015,-1)),.317)
+    E=bend(A,H,V((-.69-.32*settle,.04,-1)),.317)
   hip=h+X*k*.1
   stance=.32 if run else .5
   f=(d-stance)/(1-stance)
   off=speed*period*(d-stance/2-(0 if f<0 else f*f*(3-2*f)))
-  ankle=V((.46+.1*k,by+off,.078+(0 if f<0 else (.41 if run else .094)*sin(pi*f)**2)))
+  ankle=V((.46+(.076 if run else .1)*k,by+off,.078+(0 if f<0 else (.31-.155*sin(pi*f)**8 if run else .094)*sin(pi*f)**2)))
+  if run and f>0:ankle.x-=k*.044*sin(pi*f)**4
+  if i==0:ankle=V((.46+.12*k,by,.078))
   q.extend([A,E,H,hip,bend(hip,ankle,-Y,.442),ankle])
+ if i==0:q=[point-X*.84 for point in q]
  draw('B',q,.1)
  if i==0:
-  eye=V((-.64+.21*u,-2.04,interp((0,.29),(16,.38),(29,.59),(47,1.12),(54,1.16))))
-  aim=V((-.04,0,interp((0,.32),(11,.38),(20,.45),(28,.79),(35,.99),(47,1.21),(54,1.23))))
-  lens,shift=34-7*u,0
+  eye=V((-.71+.29*u,-2.04,interp((0,.29),(16,.38),(29,.59),(47,1.12),(54,1.16))))
+  aim=V((-.04,0,interp((0,.32),(11,.38),(20,.45),(28,.79),(35,.99),(47,1.178),(54,1.205))))
+  lens,shift=35-6*u,0
  elif i==1:
   eye=V((1.02,by-2.94+.24*u,1.49));aim=V((.46,by,1.31+.023*u));lens,shift=52,-.205+.013*wave
  elif i in [2,4]:
   close=i==4
-  dist=.99+.245*u if close else interp((152,1.17),(220,.733),(275,.684))
-  eye=V((.22,p[2].y+dist,1.46 if close else 1.155))
-  aim=p[2]-Z*((.066-.009*u) if close else .127-.013*u)
+  dist=.99+.245*u if close else interp((152,1.17),(200,.863),(220,.714),(250,.671),(275,.638))
+  eye=V((.22,p[2].y+dist,1.46 if close else 1.215))
+  aim=p[2]-Z*((.066-.009*u) if close else .122-.033*u)
   lens,shift=(62,.031*(1-u)) if close else (53,-.032)
  elif i==3:
   eye=V((1.14,by-1.69,1.55));aim=V((.46,by,1.422+.025*u));lens,shift=55,-.248
  else:
-  eye=V((.22,by-5.60+.85*u,1.26));aim=V((.46,by,.95+.115*u));lens,shift=46,-.083-.055*u
+  eye=V((.22,by-5.67+.875*u,1.26));aim=V((.46,by,.95+.115*u));lens,shift=46,-.083-.055*u
  pose(cam,eye,(aim-eye).to_track_quat('-Z','Y'))
  for name,val in [('lens',lens),('shift_x',shift)]:
   setattr(cam.data,name,val);cam.data.keyframe_insert(name,frame=t+1)
@@ -222,14 +229,9 @@ s.frame_set(1)
 b.ops.wm.save_as_mainfile(filepath=str(root/'Metro.blend'),compress=True)
 if 'test' in sys.argv:
  r.resolution_percentage=100
- for t in [0,98,115,152,220,310,505,615]:
+ for t in [0,25,50,54,98,115,150,220,450,500,550,615]:
   s.frame_set(t+1);r.filepath=str(root/('%03d.png'%t))
   b.ops.render.render(write_still=True)
-
-
-
-
-
 
 
 

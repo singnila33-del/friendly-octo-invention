@@ -1,6 +1,6 @@
 import cv2 as c,numpy as np,sys
 src=c.VideoCapture(sys.argv[1]);vid=c.VideoCapture('split.mp4')
-ids=[0,9,16,25,35,54,55,85,98,115,125,151,152,180,200,220,247,275,276,295,310,330,350,367,368,399,420,445,465,479,480,505,521,540,580,615]
+ids=[0,9,16,25,50,54,55,85,98,115,125,150,152,180,200,220,247,275,276,295,310,330,350,367,368,399,420,450,465,479,480,500,505,550,580,615]
 cells=[];score=[];diff=[];width=[]
 for i in range(616):
  ok,x=src.read();assert ok
@@ -21,3 +21,4 @@ for i in range(616):
    c.imwrite('shot%02d.jpg'%(ids.index(i)//6+1),np.vstack([np.hstack(cells[:3]),np.hstack(cells[3:])]),[1,94]);cells=[]
 assert not vid.read()[0]
 print('top min PSNR',min(score),'cuts',sorted(np.argsort(diff)[-5:]+1),'head widths',width)
+
