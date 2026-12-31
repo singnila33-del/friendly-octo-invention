@@ -18,7 +18,7 @@ for t in range(616):
   small=cv.resize(pair,(192,216 if split else 108),interpolation=cv.INTER_AREA)
   cv.putText(small,str(t),(2,15),0,.46,(0,255,255),1,cv.LINE_AA);sheet.append(small)
  b,g,r=cv.split(im.astype('int16'))
- mask=((b-r>32) if 55<=t<152 or 276<=t<368 or t>=480 else (r-b>32))
+ mask=((b-r>32) if 55<=t<152 or 276<=t<368 or t>=480 else ((r-b>32)&(r.astype(float)>g*2.4)))
  y,x=np.where(mask);assert len(x)>50,t
  pos.append([t,np.median(x)/640,y.min(),y.max(),len(x)])
  if t:delta.append(cv.absdiff(im,prev).mean())
@@ -38,3 +38,4 @@ if flow: print('04 median edge px per frame',np.nanmedian(flow),'rightward',sum(
 for i in [368,479,480,615]:
  if i<len(pos):print(pos[i])
 np.savetxt('positions.csv',pos,fmt='%.5f',delimiter=',')
+
