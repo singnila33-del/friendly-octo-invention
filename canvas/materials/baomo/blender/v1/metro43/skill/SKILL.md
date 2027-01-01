@@ -24,3 +24,8 @@ description: 白膜训练 4.3。用于 Blender 视频动作复刻、真人原片
 在同一项目工作目录执行 python repair.py fail 镜号-症状 "帧段及偏差"。首次失败即暂停，第二次或复发进入 research。连带退化或证据矛盾用 regress 替代 fail 直接进入研究流程。用 python repair.py study 编号 "根因及证据" "国内文献" "国外研究" "开源适配与实测" "新方法与验收条件" 登记后只准试渲。对照真人、邻帧和接触，独立看图后用 python repair.py pass 编号 "同帧证据" "邻帧与接触检查" "复核结论"。失败继续记 fail。保留 repair-history.jsonl，换目录要带上。check 非零禁止整镜、合片及推送成片。记录依赖人工核实，程序不判断文献真伪或姿势正确性。
 V1 第611–615帧逐帧查画面右侧腿抬起、左脚支撑、髋膝踝及站位，不能只凭最底像素判定。
 启动器输出目录共用上一级的历史文件。自动拒绝记录采用 shot-镜号，同镜多项按最严格情况处理。通过后另行核对 pending.py 的独立限制。
+
+## V1 动作模块
+run.ps1 调用 build_motion.ps1，从 final42.py 建场并使用 MotionBERT 先验，再由 rig.py、camera42.py、framed42.py 生成含起身膝位和跑步取景修正的 Metro.blend。禁止在原工程上叠加执行。构建读取 V1 专用输入，换片先重标。experimental43.py 仅在副本上显式传入 -- --trial43 时生成 Trial43.blend，起身手腕、髋膝、特写与镜头平滑尚未通过，不进默认流程。
+检查 contact.csv、knee-space.json、motion-review.json、leg-proof.json。第 22–30 帧核对出画膝位及三维距离，距离只作提示。611–615 帧核对画面右脚在上和左脚落地时机。2 毫米为本地复核提示，非 Muse 标准。对照 trial 图和真人后再决定是否更新参照。reference42 独立保存 4.2 渲染回归图，原目录保留旧参照。pending.json 审核须对应 reference42 内的图，不能用渲染一致代替真人复核。26、611 加入 pending.json。整镜和合片均检查待审项，合片后 evidence.py 回读末五帧。审核与动作修改是独立步骤，禁止代填通过。
+

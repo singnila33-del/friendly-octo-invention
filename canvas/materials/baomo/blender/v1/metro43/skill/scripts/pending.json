@@ -1,0 +1,44 @@
+[
+  {
+    "shot": 1,
+    "frame": 14,
+    "blocked": "40050e948b9b00936676434c905a37162239d40ff7e44d908598f687bf3384e3",
+    "issue": "check curled back and head"
+  },
+  {
+    "shot": 1,
+    "frame": 18,
+    "blocked": "6793a1ebfc6bbf739b00a1a31e07e89493b3a7a84600ce5481f680411c0f24b0",
+    "issue": "head and shoulders"
+  },
+  {
+    "shot": 1,
+    "frame": 25,
+    "blocked": "1b8ffad4a858a643adbc37f0fc7514b10f8fa12c525d67638a838ee4aee17470",
+    "issue": "straight torso and stance"
+  },
+  {
+    "shot": 6,
+    "frame": 496,
+    "blocked": "5c6f3eb52c155c7194e758a05e9c4206196b82359dcfec8ba762d3caada31d41",
+    "issue": "knee lift and lean"
+  },
+  {
+    "shot": 6,
+    "frame": 615,
+    "blocked": "aac9c6bd1a155e3b2c13e25b44a7717e603db5ffb4e203e1c9804c53ab0e94bf",
+    "issue": "leg side and center"
+  },
+  {
+    "shot": 1,
+    "frame": 26,
+    "blocked": "5a4546d7220638011f1af5e6b42a7a2f0c4d60ad11beadeaae42b2f6bec6d1f5",
+    "issue": "Inspect knees in 3D and frames 22-30"
+  },
+  {
+    "shot": 6,
+    "frame": 611,
+    "blocked": "290d433c74c76bf8bbc9ac73f94ac2cd50d7e882435fb87aa0eb7c94c580e880",
+    "issue": "Inspect left foot landing and right leg through 615"
+  }
+]
